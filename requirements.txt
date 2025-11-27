@@ -1,0 +1,20 @@
+opencv-python>=4.8.0
+numpy>=1.24.0
+scipy>=1.10.0
+pyserial>=3.5
+PyYAML>=6.0
+
+# 神经接口模块（必需）
+# 以下为可选，根据实际硬件选择
+
+# 树莓派GPIO（传统反馈模式）
+RPi.GPIO>=0.7.1
+
+# 传感器（传统反馈模式）
+adafruit-circuitpython-vl53l0x>=2.4.0
+adafruit-circuitpython-hcsr04>=1.0.0
+
+# 深度学习（可选）
+tensorflow-lite-runtime>=2.13.0
+Pillow>=10.0.0
+

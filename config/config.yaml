@@ -1,0 +1,129 @@
+# CatEyes 配置文件
+
+# 摄像头设置
+camera:
+  device_id: 0
+  width: 640
+  height: 480
+  fps: 30
+  night_vision: false
+
+# 超声波传感器设置
+ultrasonic:
+  trigger_pin: 18
+  echo_pin: 24
+  max_distance: 200  # 厘米
+  min_distance: 2    # 厘米
+
+# 红外距离传感器设置
+tof_sensor:
+  enabled: true
+  i2c_address: 0x29
+
+# 反馈系统设置
+feedback:
+  # 振动马达
+  vibration:
+    enabled: true
+    pin: 23
+    intensity_levels: 3  # 低、中、高
+  
+  # 蜂鸣器
+  buzzer:
+    enabled: true
+    pin: 25
+    frequency_range: [200, 2000]  # Hz
+  
+  # 反馈阈值（厘米）
+  thresholds:
+    danger: 20      # 危险距离，强烈反馈
+    warning: 50     # 警告距离，中等反馈
+    safe: 100       # 安全距离，轻微反馈
+
+# 视觉检测设置
+vision:
+  # 障碍物检测
+  obstacle_detection:
+    enabled: true
+    model_path: "models/obstacle_detector.tflite"
+    confidence_threshold: 0.6
+  
+  # 边缘检测
+  edge_detection:
+    enabled: true
+    canny_low: 50
+    canny_high: 150
+  
+  # 深度估计（如果使用立体视觉）
+  depth_estimation:
+    enabled: false
+
+# 神经接口设置（2025年最新技术）
+neural_interface:
+  # 启用神经接口（替代触觉/听觉反馈）
+  enabled: true
+  
+  # 方案选择（2025年推荐）
+  solution_type: "retinal_prosthesis"  # 选项: retinal_prosthesis, high_res_bci, gene_therapy, traditional
+  
+  # TeNWNs视网膜假体（2025年最新，推荐）
+  retinal_prosthesis:
+    enabled: true
+    resolution: [256, 256]        # 假体分辨率
+    spectral_range: [470, 1550]   # 光谱范围（nm），包含红外
+    infrared_vision: true         # 启用超视觉（红外感知）
+    self_powered: true            # 自供电
+    port: null                    # 控制接口（可选）
+  
+  # 高分辨率脑机接口（2025年技术，1024+通道）
+  high_res_bci:
+    enabled: false
+    num_electrodes: 1024          # 电极数量（2025年可达1024+）
+    cortex_shape: [128, 128]      # 提高皮层分辨率
+    port: null
+  
+  # 神经编码器设置（传统方案）
+  encoder:
+    image_shape: [480, 640]       # 输入图像尺寸 [height, width]
+    cortex_shape: [64, 64]       # 视觉皮层表示尺寸（传统方案）
+    num_electrodes: 256           # 电极数量（传统方案）
+    adaptation_rate: 0.3          # 时间适应率 (0-1)
+    use_deep_learning: true       # 使用深度学习编码（2025年改进）
+    use_adaptive: true             # 使用自适应编码
+  
+  # 刺激器设置（传统方案）
+  stimulator:
+    type: "microelectrode"        # 类型: microelectrode, transcranial, optogenetic
+    port: null                    # 串口路径，null表示模拟模式
+    max_current: 10.0             # 最大刺激电流（微安）
+    frequency: 200                # 刺激频率（Hz）
+    pulse_width: 0.1             # 脉冲宽度（毫秒）
+  
+  # 非侵入式刺激（2025年改进）
+  non_invasive:
+    enabled: false
+    type: "tms"                   # tms, fus, tes
+    port: null
+  
+  # 基因治疗（2025年研究）
+  gene_therapy:
+    enabled: false
+    therapy_type: "prox1_inhibition"
+    monitor_progress: true
+  
+  # 安全限制
+  safety:
+    max_current_per_electrode: 5.0   # 单个电极最大电流（微安）
+    max_total_current: 50.0           # 总电流限制（微安）
+    max_stimulation_rate: 200         # 最大刺激频率（Hz）
+    max_duty_cycle: 0.5               # 最大占空比 (0-1)
+    cooldown_period: 1.0             # 冷却期（秒）
+
+# 系统设置
+system:
+  log_level: "INFO"
+  save_images: false
+  image_save_path: "logs/images"
+  update_rate: 30  # Hz（神经接口需要更高帧率）
+  mode: "neural"    # 模式: "neural" (神经接口) 或 "feedback" (触觉/听觉反馈)
+
